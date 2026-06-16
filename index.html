@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Manasvi | FinTech & ML Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4f3f0;
+  --white:#ffffff;
+  --black:#0a0a0a;
+  --muted:#6b6b6b;
+  --border:rgba(0,0,0,0.08);
+  --glass-bg:rgba(255,255,255,0.55);
+  --glass-border:rgba(255,255,255,0.75);
+  --blob1:#b8a4f8;
+  --blob2:#7eb8f7;
+  --blob3:#f4a4d4;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--black);font-family:'Inter',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden}
+
+/* BLOBS */
+.blob-wrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.55}
+.blob-1{width:520px;height:520px;background:var(--blob1);top:-80px;right:-60px;animation:floatA 10s ease-in-out infinite}
+.blob-2{width:380px;height:380px;background:var(--blob2);top:120px;right:160px;animation:floatB 13s ease-in-out infinite}
+.blob-3{width:280px;height:280px;background:var(--blob3);top:60px;right:320px;animation:floatC 9s ease-in-out infinite}
+@keyframes floatA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,20px) scale(1.05)}}
+@keyframes floatB{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-25px) scale(0.95)}}
+@keyframes floatC{0%,100%{transform:translate(0,0)}50%{transform:translate(-15px,15px)}}
+
+/* NAV */
+nav{position:fixed;top:1.25rem;left:50%;transform:translateX(-50%);z-index:100;width:calc(100% - 4rem);max-width:1100px;padding:0.85rem 1.75rem;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:60px;box-shadow:0 4px 24px rgba(0,0,0,0.06)}
+.nav-logo{font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;letter-spacing:-0.02em}
+.nav-links{display:flex;gap:1.75rem;list-style:none}
+.nav-links a{font-size:0.82rem;font-weight:400;color:var(--muted);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--black)}
+.nav-cta{padding:0.5rem 1.25rem;background:var(--black);color:#fff;font-size:0.8rem;font-weight:500;border-radius:30px;text-decoration:none;transition:opacity 0.2s}
+.nav-cta:hover{opacity:0.8}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:8rem 3rem 5rem;position:relative;overflow:hidden}
+.hero-tags{display:flex;gap:0.6rem;margin-bottom:2rem;opacity:0;animation:fadeUp 0.6s 0.3s forwards;z-index:1;position:relative}
+.hero-tag{padding:0.35rem 1rem;border:1px solid rgba(0,0,0,0.15);border-radius:30px;font-size:0.78rem;color:var(--muted);background:rgba(255,255,255,0.5);backdrop-filter:blur(8px)}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(4rem,10vw,9rem);font-weight:900;line-height:0.92;letter-spacing:-0.03em;margin-bottom:2.5rem;opacity:0;animation:fadeUp 0.7s 0.45s forwards;z-index:1;position:relative}
+.hero-h1 em{font-style:italic;font-weight:700}
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;opacity:0;animation:fadeUp 0.7s 0.6s forwards;z-index:1;position:relative}
+.hero-desc{font-size:1rem;color:var(--muted);max-width:380px;line-height:1.8}
+.hero-btn{padding:1rem 2rem;background:var(--black);color:#fff;font-size:0.85rem;font-weight:500;border-radius:50px;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;white-space:nowrap;transition:opacity 0.2s}
+.hero-btn:hover{opacity:0.8}
+.hero-btn span{font-size:1rem}
+
+/* LOGO STRIP */
+.logo-strip{padding:2.5rem 3rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;position:relative;background:rgba(255,255,255,0.3)}
+.logo-strip-inner{display:flex;gap:4rem;align-items:center;white-space:nowrap;animation:marquee 18s linear infinite}
+.logo-strip-inner span{font-size:0.78rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);flex-shrink:0}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* GLASS CARD */
+.glass{background:var(--glass-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:20px;box-shadow:0 8px 32px rgba(0,0,0,0.06)}
+
+/* ABOUT */
+#about{padding:7rem 3rem;max-width:1100px;margin:0 auto}
+.about-top{display:flex;justify-content:space-between;align-items:flex-start;gap:4rem;margin-bottom:4rem}
+.about-label{font-size:0.7rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.about-heading{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:700;line-height:1.1;letter-spacing:-0.02em;max-width:480px}
+.about-heading em{font-style:italic;color:var(--muted)}
+.about-text{max-width:400px;padding-top:1rem}
+.about-text p{color:var(--muted);font-size:0.95rem;line-height:1.85}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.stat-item{background:var(--white);padding:2rem;text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;letter-spacing:-0.04em;line-height:1}
+.stat-label{font-size:0.75rem;color:var(--muted);margin-top:0.4rem}
+
+/* SKILLS */
+#skills{background:var(--black);padding:7rem 3rem;position:relative;overflow:hidden}
+#skills .blob{opacity:0.12}
+.skills-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+#skills .about-label{color:rgba(255,255,255,0.4)}
+#skills .about-heading{color:#fff}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:3rem}
+.skill-card{background:rgba(255,255,255,0.06);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:1.5rem;transition:background 0.2s,border-color 0.2s}
+.skill-card:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2)}
+.skill-card-title{font-size:0.75rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:1rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+.skill-tag{font-size:0.78rem;padding:0.3rem 0.8rem;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);border-radius:30px;color:rgba(255,255,255,0.75)}
+
+/* PROJECTS */
+#projects{padding:7rem 3rem;max-width:1100px;margin:0 auto}
+.projects-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.proj-card{padding:2rem;border-radius:20px;border:1px solid var(--border);background:var(--white);transition:transform 0.25s,box-shadow 0.25s;cursor:pointer;position:relative;overflow:hidden}
+.proj-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(184,164,248,0.08),rgba(126,184,247,0.08));opacity:0;transition:opacity 0.3s}
+.proj-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.1)}
+.proj-card:hover::before{opacity:1}
+.proj-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.25rem}
+.proj-badge{font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.75rem;border-radius:30px;display:inline-block}
+.badge-rl{background:#eeedfe;color:#3c3489}
+.badge-nlp{background:#e1f5ee;color:#085041}
+.badge-fin{background:#faeeda;color:#633806}
+.badge-cv{background:#faece7;color:#712b13}
+.proj-arrow{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.9rem;color:var(--muted);transition:background 0.2s,color 0.2s}
+.proj-card:hover .proj-arrow{background:var(--black);color:#fff;border-color:var(--black)}
+.proj-title{font-family:'Sora',sans-serif;font-size:1.05rem;font-weight:600;margin-bottom:0.5rem;letter-spacing:-0.01em}
+.proj-desc{font-size:0.85rem;color:var(--muted);line-height:1.7;margin-bottom:1.25rem}
+.proj-stack{display:flex;flex-wrap:wrap;gap:0.4rem}
+.stack-tag{font-size:0.72rem;padding:0.2rem 0.6rem;background:#f0f0ec;border-radius:4px;color:#444}
+.proj-card.wide{grid-column:span 2}
+
+/* RESEARCH / ACHIEVEMENTS */
+#achievements{background:var(--bg);padding:7rem 3rem;position:relative}
+.ach-inner{max-width:1100px;margin:0 auto}
+.research-card{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#e8e2ff,#d4eaff,#f7d4f0);padding:3.5rem;display:flex;justify-content:space-between;align-items:center;gap:3rem;text-decoration:none;transition:transform 0.3s,box-shadow 0.3s}
+.research-card:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(140,120,220,0.2)}
+.research-card-text .eyebrow{font-size:0.7rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:rgba(80,60,140,0.6);margin-bottom:0.75rem}
+.research-card-text h3{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;color:#1a0a3a;line-height:1.2;margin-bottom:0.75rem}
+.research-card-text p{font-size:0.9rem;color:rgba(40,20,80,0.6);max-width:480px;line-height:1.7}
+.research-badge{flex-shrink:0;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.6);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.8);display:flex;align-items:center;justify-content:center;font-size:2rem}
+
+/* CONTACT */
+#contact{padding:7rem 3rem;background:var(--black);position:relative;overflow:hidden}
+#contact .blob{opacity:0.08}
+.contact-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.contact-heading{font-family:'Playfair Display',serif;font-size:clamp(3rem,7vw,7rem);font-weight:900;color:#fff;line-height:0.9;letter-spacing:-0.04em;margin-bottom:4rem}
+.contact-heading em{font-style:italic;color:rgba(255,255,255,0.35)}
+.contact-links{display:flex;flex-direction:column;gap:0;border-top:1px solid rgba(255,255,255,0.1)}
+.contact-link{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0;border-bottom:1px solid rgba(255,255,255,0.1);text-decoration:none;color:#fff;font-size:1rem;transition:padding-left 0.2s}
+.contact-link:hover{padding-left:0.75rem}
+.contact-link-label{font-size:0.75rem;color:rgba(255,255,255,0.35)}
+
+/* FOOTER */
+footer{padding:2rem 3rem;background:var(--black);border-top:1px solid rgba(255,255,255,0.07);display:flex;justify-content:space-between;font-size:0.78rem;color:rgba(255,255,255,0.3)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:768px){
+  nav{width:calc(100% - 2rem);top:0.75rem;padding:0.75rem 1.25rem}
+  .nav-links,.nav-cta{display:none}
+  #hero,#about,#projects,#achievements,#contact{padding-left:1.5rem;padding-right:1.5rem}
+  #skills{padding-left:1.5rem;padding-right:1.5rem}
+  .hero-h1{font-size:3.5rem}
+  .hero-bottom{flex-direction:column;gap:1.5rem;align-items:flex-start}
+  .about-top{flex-direction:column;gap:2rem}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .proj-grid{grid-template-columns:1fr}
+  .proj-card.wide{grid-column:span 1}
+  .research-card{flex-direction:column;gap:1.5rem}
+  .contact-heading{font-size:3rem}
+  footer{flex-direction:column;gap:0.5rem}
+  .blob-1{width:320px;height:320px}
+  .blob-2{width:240px;height:240px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Manasvi.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Research</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Let's talk →</a>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="blob-wrap">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="hero-tags">
+    <span class="hero-tag">Machine Learning</span>
+    <span class="hero-tag">FinTech</span>
+    <span class="hero-tag">Data Analytics</span>
+    <span class="hero-tag">Research</span>
+  </div>
+  <h1 class="hero-h1">FinTech &amp;<br/><em>ML</em><br/>Developer.</h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">Computer Science student passionate about AI, Machine Learning, and Data Analytics—transforming ideas into impactful solutions through research and development.</p>
+    <a href="#projects" class="hero-btn">View my work <span>↗</span></a>
+  </div>
+</div>
+
+<!-- LOGO STRIP -->
+<div class="logo-strip">
+  <div class="logo-strip-inner">
+    <span>PyTorch</span><span>·</span>
+    <span>TensorFlow</span><span>·</span>
+    <span>Stable-Baselines3</span><span>·</span>
+    <span>FinBERT</span><span>·</span>
+    <span>Alpaca API</span><span>·</span>
+    <span>HuggingFace</span><span>·</span>
+    <span>Springer Published</span><span>·</span>
+    <span>OpenAI Gym</span><span>·</span>
+    <span>Streamlit</span><span>·</span>
+    <span>FastAPI</span><span>·</span>
+    <!-- duplicate for seamless loop -->
+    <span>PyTorch</span><span>·</span>
+    <span>TensorFlow</span><span>·</span>
+    <span>Stable-Baselines3</span><span>·</span>
+    <span>FinBERT</span><span>·</span>
+    <span>Alpaca API</span><span>·</span>
+    <span>HuggingFace</span><span>·</span>
+    <span>Springer Published</span><span>·</span>
+    <span>OpenAI Gym</span><span>·</span>
+    <span>Streamlit</span><span>·</span>
+    <span>FastAPI</span><span>·</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-top">
+    <div class="reveal">
+      <p class="about-label">Who I am</p>
+      <h2 class="about-heading">I build things<br/>that <em>learn.</em></h2>
+    </div>
+    <div class="about-text reveal">
+      <p>I'm a 4th year Computer Science student at the intersection of machine learning and financial systems. My work spans time-series forecasting, reinforcement learning for trading, and NLP for market signals.</p>
+      <p style="margin-top:1rem">I've published research with Springer and am building towards startups that make intelligent financial systems accessible.</p>
+    </div>
+  </div>
+  <div class="stats-row reveal">
+    <div class="stat-item">
+      <div class="stat-num">4+</div>
+      <div class="stat-label">ML projects</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1</div>
+      <div class="stat-label">Springer paper</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1</div>
+      <div class="stat-label">Project Admin - Open Source</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Ideas in progress</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="max-width:100%">
+<div class="skills-inner">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:0">
+    <div class="reveal">
+      <p class="about-label">Capabilities</p>
+      <h2 class="about-heading" style="color:#fff">My toolkit.</h2>
+    </div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-title">Machine Learning</div>
+      <div class="skill-tags">
+        <span class="skill-tag">PyTorch</span>
+        <span class="skill-tag">TensorFlow</span>
+        <span class="skill-tag">Scikit-learn</span>
+        <span class="skill-tag">XGBoost</span>
+        <span class="skill-tag">LSTM</span>
+        <span class="skill-tag">Transformers</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-title">Reinforcement Learning</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Stable-Baselines3</span>
+        <span class="skill-tag">OpenAI Gym</span>
+        <span class="skill-tag">PPO</span>
+        <span class="skill-tag">DQN</span>
+        <span class="skill-tag">SAC</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-title">FinTech & Data</div>
+      <div class="skill-tags">
+        <span class="skill-tag">yfinance</span>
+        <span class="skill-tag">Alpaca API</span>
+        <span class="skill-tag">FinBERT</span>
+        <span class="skill-tag">Backtrader</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">NumPy</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-title">Languages & Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">Streamlit</span>
+        <span class="skill-tag">FastAPI</span>
+        <span class="skill-tag">Docker</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-header reveal">
+    <div>
+      <p class="about-label">Work</p>
+      <h2 class="about-heading">What I've built.</h2>
+    </div>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card wide reveal">
+      <div class="proj-card-top">
+        <span class="proj-badge badge-fin">Time Series · FinTech</span>
+        <a href="https://github.com/manasvi-0/stock-market-time-series-forecasting" target="_blank" class="proj-arrow" style="text-decoration:none">↗</a>
+      </div>
+      <div class="proj-title">Stock Market Time-Series Forecasting</div>
+      <div class="proj-desc">LSTM-based price forecasting model trained on OHLCV data with technical indicators. Achieves sub-2% MAPE on NSE equities with walk-forward validation across 5 years of data. Live demo available.</div>
+      <div class="proj-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">PyTorch</span>
+        <span class="stack-tag">LSTM</span>
+        <span class="stack-tag">yfinance</span>
+        <span class="stack-tag">Streamlit</span>
+      </div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-card-top">
+        <span class="proj-badge badge-rl">Reinforcement Learning</span>
+        <div class="proj-arrow">↗</div>
+      </div>
+      <div class="proj-title">AlphaTrader — RL Trading Agent</div>
+      <div class="proj-desc">PPO agent that learns Buy/Hold/Sell decisions on a custom OpenAI Gym environment. Integrates FinBERT sentiment and paper trades live via Alpaca API.</div>
+      <div class="proj-stack">
+        <span class="stack-tag">Stable-Baselines3</span>
+        <span class="stack-tag">PPO</span>
+        <span class="stack-tag">FinBERT</span>
+        <span class="stack-tag">Alpaca</span>
+      </div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-card-top">
+        <span class="proj-badge badge-nlp">NLP · Finance</span>
+        <div class="proj-arrow">↗</div>
+      </div>
+      <div class="proj-title">Earnings Call Sentiment Analyser</div>
+      <div class="proj-desc">Fine-tuned FinBERT pipeline that processes earnings call transcripts and predicts next-day price direction. Tested against 200+ S&amp;P 500 events.</div>
+      <div class="proj-stack">
+        <span class="stack-tag">FinBERT</span>
+        <span class="stack-tag">HuggingFace</span>
+        <span class="stack-tag">SEC EDGAR</span>
+        <span class="stack-tag">FastAPI</span>
+      </div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-card-top">
+        <span class="proj-badge badge-cv">Unsupervised ML</span>
+        <div class="proj-arrow">↗</div>
+      </div>
+      <div class="proj-title">Market Regime Detector</div>
+      <div class="proj-desc">Hidden Markov Model that classifies market states — bull, bear, sideways, high-vol — in real time. Used as a meta-signal for position sizing.</div>
+      <div class="proj-stack">
+        <span class="stack-tag">HMM</span>
+        <span class="stack-tag">hmmlearn</span>
+        <span class="stack-tag">Pandas</span>
+        <span class="stack-tag">Plotly</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="achievements" style="max-width:100%;padding:7rem 3rem">
+<div class="ach-inner">
+  <div class="reveal" style="margin-bottom:2.5rem">
+    <p class="about-label">Research</p>
+    <h2 class="about-heading">Published work.</h2>
+  </div>
+  <a href="https://link.springer.com/chapter/10.1007/978-981-96-4492-6_16" target="_blank" class="research-card reveal">
+    <div class="research-card-text">
+      <p class="eyebrow">Springer · Chapter 16 · 2025</p>
+      <h3>Research Publication</h3>
+      <p>Published in Springer — part of volume 978-981-96-4492-6. Peer-reviewed research in the field of AI and machine learning. Click to read the full paper on SpringerLink.</p>
+      <p style="margin-top:1.25rem;font-size:0.8rem;font-weight:600;color:rgba(80,60,140,0.7);display:flex;align-items:center;gap:0.4rem">Read on SpringerLink ↗</p>
+    </div>
+    <div class="research-badge">📄</div>
+  </a>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="max-width:100%;padding:7rem 3rem">
+  <div class="blob-wrap">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+  <div class="contact-inner">
+    <h2 class="contact-heading reveal">Let's<br/>build<br/><em>together.</em></h2>
+    <div class="contact-links reveal">
+      <a class="contact-link" href="mailto:manasvijindal57@gmail.com">
+        manasvijindal57@gmail.com
+        <span class="contact-link-label">Email ↗</span>
+      </a>
+      <a class="contact-link" href="https://github.com/manasvi-0" target="_blank">
+        github.com/manasvi-0
+        <span class="contact-link-label">GitHub ↗</span>
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/manasvi-jindal-03aa6a278/" target="_blank">
+        linkedin.com/in/manasvi
+        <span class="contact-link-label">LinkedIn ↗</span>
+      </a>
+      
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Manasvi · FinTech &amp; ML Developer</span>
+  <span>Delhi, India</span>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
